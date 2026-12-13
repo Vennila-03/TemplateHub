@@ -6,7 +6,7 @@ const jwt = require("jsonwebtoken");
 const db = require("./database");
 
 const app = express();
-const PORT = 5000;
+const PORT = process.env.PORT || 5000;
 
 // Use a private secret from an environment variable in production.
 const JWT_SECRET = process.env.JWT_SECRET || "templatehub_dev_secret_change_me";
@@ -327,6 +327,6 @@ app.delete(
 );
 
 // START SERVER
-app.listen(PORT, () => {
-  console.log(`TemplateHub backend running at http://localhost:${PORT}`);
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`TemplateHub backend running on port ${PORT}`);
 });

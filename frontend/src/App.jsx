@@ -1,7 +1,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import "./App.css";
-
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 const initialTemplates = [
   {
     id: 1,
@@ -137,7 +137,7 @@ const [authLoading, setAuthLoading] = useState(false);
 useEffect(() => {
   const fetchTemplates = async () => {
     try {
-      const response = await fetch("http://localhost:5000/api/templates");
+      const response = await fetch(`${API_URL}/api/templates`);
       const data = await response.json();
 
       if (!response.ok || !data.success) {
@@ -252,7 +252,8 @@ const saveTemplate = async (event) => {
   try {
     if (editingTemplate) {
       const response = await fetch(
-        `http://localhost:5000/api/templates/${editingTemplate.id}`,
+       `${API_URL}/api/templates/${editingTemplate.id}`
+
         {
           method: "PUT",
        headers: {
@@ -279,7 +280,7 @@ const saveTemplate = async (event) => {
       setNotice("Template updated successfully!");
     } else {
       const response = await fetch(
-        "http://localhost:5000/api/templates",
+       `${API_URL}/api/templates`
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -317,7 +318,7 @@ const deleteTemplate = async (id) => {
 
   try {
     const response = await fetch(
-      `http://localhost:5000/api/templates/${id}`,
+      `${API_URL}/api/templates/${id}`
       {
         method: "DELETE",
 headers: {
@@ -366,7 +367,7 @@ headers: {
     try {
       if (authMode === "signup") {
         const registerResponse = await fetch(
-          "http://localhost:5000/api/auth/register",
+          `${API_URL}/api/auth/register`
           {
             method: "POST",
             headers: {
@@ -389,7 +390,7 @@ headers: {
       }
 
       const loginResponse = await fetch(
-        "http://localhost:5000/api/auth/login",
+        `${API_URL}/api/auth/login`
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
