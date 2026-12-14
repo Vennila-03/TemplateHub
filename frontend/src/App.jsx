@@ -252,10 +252,10 @@ const saveTemplate = async (event) => {
   try {
     if (editingTemplate) {
       const response = await fetch(
-       `${API_URL}/api/templates/${editingTemplate.id}`
+  `${API_URL}/api/templates/${editingTemplate.id}`,
+  {
+    method: "PUT",
 
-        {
-          method: "PUT",
        headers: {
   "Content-Type": "application/json",
   Authorization: `Bearer ${token}`,
@@ -280,7 +280,7 @@ const saveTemplate = async (event) => {
       setNotice("Template updated successfully!");
     } else {
       const response = await fetch(
-       `${API_URL}/api/templates`
+       `${API_URL}/api/templates`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -318,7 +318,7 @@ const deleteTemplate = async (id) => {
 
   try {
     const response = await fetch(
-      `${API_URL}/api/templates/${id}`
+      `${API_URL}/api/templates/${id}`,
       {
         method: "DELETE",
 headers: {
@@ -367,7 +367,7 @@ headers: {
     try {
       if (authMode === "signup") {
         const registerResponse = await fetch(
-          `${API_URL}/api/auth/register`
+          `${API_URL}/api/auth/register`,
           {
             method: "POST",
             headers: {
@@ -390,7 +390,7 @@ headers: {
       }
 
       const loginResponse = await fetch(
-        `${API_URL}/api/auth/login`
+        `${API_URL}/api/auth/login`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
